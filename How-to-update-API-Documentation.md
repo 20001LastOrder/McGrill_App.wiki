@@ -11,7 +11,7 @@
 
 ## In the editor
 
-The swagger.json file should look something like this: 
+The swagger editor should look something like this: 
 
 ![](https://i.imgur.com/bzxldMU.png)
 
