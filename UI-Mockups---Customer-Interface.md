@@ -10,6 +10,6 @@
 
 <img src = "https://i.imgur.com/EXrrcj1.png" width = "65%"/>
 
-### Order View User Profile:
+### View User Profile:
 
 <img src = "https://i.imgur.com/mYRHMO6.png" width = "110%" height = "110%" />
