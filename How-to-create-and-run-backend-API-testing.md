@@ -23,10 +23,39 @@ And this is a method used to create a new restaurant owner, log in and require t
 
 [Imgur](https://i.imgur.com/LvPdT1Z.png)
 
-### 4. define the testing body
-Any test will be exposed to the main.test.js, in order to achieve this, we will surrounding the tests with module.exports
+### 4. definition the testing body
+Any test will be exposed to the main.test.js as a method, in order to achieve this, we will surrounding the tests with module.exports
 ```
 module.export = ()=>{
     //testing definitions
 }
 ```
+
+Next, we can begin to write the test. Here is an example test
+![Imgur](https://i.imgur.com/9zrQLOR.png)
+
+`describe('descript', callback)` function is the actual test function Jest will use to run. It will show the message in the first argument and then call the callback in the second argument. In the callback of describe, we need to define `it('expectation', callback)`. Basically, the expectation is an explanation about what the expected outcome of the test, and the callback defines the actual testing steps.
+
+Let's expect this part a bit more
+```
+const res = await request(server)
+                .post('/menu/item/create?restaurantId='+restaurant_id)
+                .set('Authorization',`Bearer ${token}`)
+                .set('email', email)
+                .send(sample_menu_item);
+```
+first, request returns a promise, so we put an await there. Then, `post` is the type of the request. After that, we set two headers for the request, the important one is the `Authorization`, this one we will use the token we acquired before when we make the login request. The we send the data with any request body we want to include. 
+
+### 5. Put test to the testing process
+After we write the test, we can require it from `main.test.js` so that is will be included in the testing part of the CI.
+
+`const menu_item_test = require('./menu_item_test');`
+
+`menu_item_test();`
+
+### 6. Run the test
+Before you make a pull request on the backend feature, make sure that it passes the test you write. If you only want to run your test, you can comment out other tests in `main.test.js` **Make Sure to Change Back Before Push!**
+
+to run the test, type `npm run test` in the backend folder. A sample (passing) output looks like this
+![Imgur](https://i.imgur.com/EWyOZzm.png)
+ 
